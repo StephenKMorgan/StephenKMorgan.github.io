@@ -125,11 +125,11 @@
   <section class="card" aria-labelledby="dl-title">
     <h2 id="dl-title" hidden>Download</h2>
     <a class="btn" id="download"
-       href="https://github.com/StephenKMorgan/StephenKMorgan.github.io/releases/latest/download/hearthbeat.apk">
+       href="hearthbeat.apk" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
       <span id="download-label">Download for Android</span>
     </a>
-    <p class="meta" id="meta">Checking for the latest version…</p>
+    <p class="meta" id="meta">Android 8 or newer</p>
   </section>
 
   <section class="card" id="whats-new" hidden aria-labelledby="new-title">
@@ -185,46 +185,25 @@
 
 <script>
 (function () {
-  var api = "https://api.github.com/repos/StephenKMorgan/StephenKMorgan.github.io/releases/latest";
-  var btn = document.getElementById("download");
-  var label = document.getElementById("download-label");
+  // version.json is updated with every new hearthbeat.apk (see the Hearthbeat repo's CLAUDE.md).
   var meta = document.getElementById("meta");
-
-  function comingSoon() {
-    btn.setAttribute("aria-disabled", "true");
-    btn.removeAttribute("href");
-    label.textContent = "Coming soon!";
-    meta.textContent = "The first version isn't out yet. Check back soon!";
-  }
-
-  fetch(api, { headers: { Accept: "application/vnd.github+json" } })
-    .then(function (r) {
-      if (r.status === 404) { comingSoon(); return null; }
-      if (!r.ok) throw new Error("status " + r.status);
-      return r.json();
-    })
-    .then(function (rel) {
-      if (!rel) return;
-      var version = (rel.tag_name || "").replace(/^hearthbeat-/, "").replace(/^v/, "");
-      var date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : "";
-      var apk = (rel.assets || []).filter(function (a) { return a.name === "hearthbeat.apk"; })[0];
-      if (apk) btn.href = apk.browser_download_url;
-      var size = apk ? " · " + Math.round(apk.size / 1e6) + " MB" : "";
+  fetch("version.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
+    .then(function (v) {
+      var date = v.released ? new Date(v.released + "T12:00:00").toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : "";
+      var size = v.size ? " · " + Math.round(v.size / 1e6) + " MB" : "";
       meta.innerHTML = "";
       var chip = document.createElement("span");
       chip.className = "chip";
-      chip.textContent = "Version " + version;
+      chip.textContent = "Version " + v.version;
       meta.appendChild(chip);
       meta.appendChild(document.createTextNode(" " + (date ? "Released " + date : "") + size));
-      if (rel.body) {
-        document.getElementById("notes").textContent = rel.body.trim();
+      if (v.notes) {
+        document.getElementById("notes").textContent = v.notes.trim();
         document.getElementById("whats-new").hidden = false;
       }
     })
-    .catch(function () {
-      // Offline or GitHub's API limit: the button still points at the latest release.
-      meta.textContent = "Tap to get the newest version.";
-    });
+    .catch(function () { meta.textContent = "Tap to get the newest version."; });
 })();
 </script>
 </body>
