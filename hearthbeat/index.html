@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthbeat</title>
+<meta name="description" content="Download Hearthbeat, a home maintenance app for Android. No ads, no subscriptions.">
+<!-- A download page for family and testers, not part of the portfolio: keep it out of search results. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E8613C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23E8613C'/%3E%3Cg fill='none' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round' transform='translate(1 1)'%3E%3Cpath d='M12.5 37V22.5l11-10 11 10V37' stroke='%23fff'/%3E%3Cpath d='M6.5 30.5h10l3-6 4 11 3.5-7h13.5' stroke='%2318222D'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Archivo"; src: url("img/archivo-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url("img/archivo-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url("img/archivo-black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+  :root {
+    --ink: #18222d;
+    --ink-soft: #46525e;
+    --ember: #e8613c;
+    --amber: #f0a933;
+    --mint: #7cc7a2;
+    --sky: #9cc7e8;
+    --glass: rgba(255, 255, 255, 0.72);
+    --edge: rgba(255, 255, 255, 0.85);
+    --shadow: 0 10px 30px rgba(24, 34, 45, 0.18);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background: #c9d3dc url("img/backdrop.webp") center top / cover fixed;
+    font: 400 17px/1.5 "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, .btn, .chip { font-weight: 900; letter-spacing: -0.01em; }
+
+  .wrap { width: min(100% - 32px, 560px); margin: 0 auto; padding: 24px 0 48px; }
+
+  .hero { text-align: center; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); padding: 12px 0 4px; }
+  .mark { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--shadow); }
+  h1 { margin: 10px 0 2px; font-size: clamp(38px, 10vw, 52px); line-height: 1.05; }
+  .tagline { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+
+  .card {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid var(--edge);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin: 16px 0;
+  }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%;
+    padding: 16px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ember);
+    box-shadow: 0 6px 16px rgba(232, 97, 60, 0.4);
+    color: #fff;
+    font-size: 21px;
+    text-decoration: none;
+    transition: transform 0.12s ease;
+  }
+  .btn svg { width: 26px; height: 26px; }
+  .btn:active { transform: translateY(2px); }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .btn[aria-disabled="true"] { background: #9aa3ab; box-shadow: none; pointer-events: none; }
+
+  .meta { text-align: center; margin: 12px 0 0; font-size: 15px; color: var(--ink-soft); }
+  .chip { display: inline-block; padding: 2px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; }
+
+  h2 { margin: 0 0 10px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; }
+
+  .notes { white-space: pre-line; margin: 0; }
+  ol { margin: 0; padding-left: 22px; }
+  ol li { margin: 6px 0; }
+  .tip { margin: 12px 0 0; font-size: 15px; color: var(--ink-soft); }
+
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; }
+  .shots img {
+    flex: 0 0 auto; width: 46%; max-width: 210px; height: auto; aspect-ratio: 480 / 1066;
+    border-radius: 18px; border: 1px solid var(--edge);
+    box-shadow: var(--shadow); scroll-snap-align: start; background: #eee;
+  }
+
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .features li { display: flex; gap: 12px; align-items: baseline; }
+  .features .dot { transform: translateY(1px); }
+
+  .promise p { margin: 0 0 8px; }
+  .promise p:last-child { margin: 0; }
+
+  footer {
+    text-align: center; font-size: 13px; color: #fff; margin-top: 24px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Hearthbeat logo">
+      <rect width="48" height="48" rx="11" fill="#E8613C"/>
+      <g fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" transform="translate(1 1)">
+        <path d="M12.5 37V22.5l11-10 11 10V37" stroke="#fff"/>
+        <path d="M6.5 30.5h10l3-6 4 11 3.5-7h13.5" stroke="#18222D"/>
+      </g>
+    </svg>
+    <h1>Hearthbeat</h1>
+    <p class="tagline">Everything your home needs, before it needs it.</p>
+  </header>
+
+  <section class="card" aria-labelledby="dl-title">
+    <h2 id="dl-title" hidden>Download</h2>
+    <a class="btn" id="download"
+       href="https://github.com/StephenKMorgan/StephenKMorgan.github.io/releases/latest/download/hearthbeat.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
+      <span id="download-label">Download for Android</span>
+    </a>
+    <p class="meta" id="meta">Checking for the latest version…</p>
+  </section>
+
+  <section class="card" id="whats-new" hidden aria-labelledby="new-title">
+    <h2 id="new-title"><span class="dot" style="background:var(--amber)"></span>What's new</h2>
+    <p class="notes" id="notes"></p>
+  </section>
+
+  <section class="card" aria-labelledby="install-title">
+    <h2 id="install-title"><span class="dot" style="background:var(--ember)"></span>How to install</h2>
+    <ol>
+      <li>Tap <strong>Download for Android</strong> above.</li>
+      <li>When it finishes, tap the download notification (or open <strong>My Files → Downloads</strong>) and tap <strong>hearthbeat.apk</strong>.</li>
+      <li>The first time, the phone asks to allow installs from this source. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back.</li>
+      <li>Tap <strong>Install</strong>. If Google Play Protect says it doesn't recognize the app, tap <strong>More details → Install anyway</strong>. It's only unrecognized because it isn't from the Play Store.</li>
+    </ol>
+    <p class="tip"><strong>Updating later?</strong> Same button, same steps, but the phone says <strong>Update</strong> instead of Install. Your homes, jobs and history stay right where they were.</p>
+    <p class="tip"><strong>iPhone?</strong> Not yet. It's Android only for now.</p>
+  </section>
+
+  <section class="card" aria-labelledby="peek-title">
+    <h2 id="peek-title"><span class="dot" style="background:var(--mint)"></span>A peek inside</h2>
+    <div class="shots">
+      <img src="img/shot-health.webp" alt="Home health: a score for the home and a bar for every system" loading="lazy" width="480" height="1066">
+      <img src="img/shot-task.webp" alt="A job explained: why it matters, how long it takes, tools and steps" loading="lazy" width="480" height="1066">
+      <img src="img/shot-weather.webp" alt="Weather: jobs to do before a freeze or a wind storm" loading="lazy" width="480" height="1066">
+      <img src="img/shot-wrong.webp" alt="Something's wrong: help with common problems" loading="lazy" width="480" height="1066">
+      <img src="img/shot-bins.webp" alt="Trash and recycling pickup days with reminders" loading="lazy" width="480" height="1066">
+    </div>
+    <ul class="features">
+      <li><span class="dot" style="background:var(--mint)"></span>A health screen for your home: every system, how old it is and what it needs next.</li>
+      <li><span class="dot" style="background:var(--amber)"></span>Every job explained: why it matters, how hard it is, the tools and the steps, or what a pro should cost.</li>
+      <li><span class="dot" style="background:var(--sky)"></span>Weather heads-ups from the National Weather Service, with the jobs to do before a freeze or a storm.</li>
+      <li><span class="dot" style="background:var(--ember)"></span>Repair before replace: help when something breaks, and an honest answer on whether it's worth fixing.</li>
+      <li><span class="dot" style="background:var(--mint)"></span>Trash and recycling reminders, holiday weeks included.</li>
+      <li><span class="dot" style="background:var(--sky)"></span>Share a home with the people you live with, phone to phone over your Wi-Fi.</li>
+      <li><span class="dot" style="background:var(--amber)"></span>Keep more than one home: your own, your parents', a cabin.</li>
+    </ul>
+  </section>
+
+  <section class="card promise" aria-labelledby="promise-title">
+    <h2 id="promise-title"><span class="dot" style="background:var(--ink)"></span>The promise</h2>
+    <p>No ads, ever. No subscriptions. No account.</p>
+    <p>Your home's details stay on your phone. Everything the app does on the phone is free, and always will be.</p>
+  </section>
+
+  <footer>
+    Hearthbeat is an early version. Thanks for trying it!<br>
+    Weather from the <a href="https://www.weather.gov/" rel="noopener">National Weather Service</a>.
+    Photo from <a href="https://www.pexels.com/photo/1324803/" rel="noopener">Pexels</a>.
+    Font: Archivo (SIL Open Font License).
+  </footer>
+</div>
+
+<script>
+(function () {
+  var api = "https://api.github.com/repos/StephenKMorgan/StephenKMorgan.github.io/releases/latest";
+  var btn = document.getElementById("download");
+  var label = document.getElementById("download-label");
+  var meta = document.getElementById("meta");
+
+  function comingSoon() {
+    btn.setAttribute("aria-disabled", "true");
+    btn.removeAttribute("href");
+    label.textContent = "Coming soon!";
+    meta.textContent = "The first version isn't out yet. Check back soon!";
+  }
+
+  fetch(api, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) {
+      if (r.status === 404) { comingSoon(); return null; }
+      if (!r.ok) throw new Error("status " + r.status);
+      return r.json();
+    })
+    .then(function (rel) {
+      if (!rel) return;
+      var version = (rel.tag_name || "").replace(/^hearthbeat-/, "").replace(/^v/, "");
+      var date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : "";
+      var apk = (rel.assets || []).filter(function (a) { return a.name === "hearthbeat.apk"; })[0];
+      if (apk) btn.href = apk.browser_download_url;
+      var size = apk ? " · " + Math.round(apk.size / 1e6) + " MB" : "";
+      meta.innerHTML = "";
+      var chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = "Version " + version;
+      meta.appendChild(chip);
+      meta.appendChild(document.createTextNode(" " + (date ? "Released " + date : "") + size));
+      if (rel.body) {
+        document.getElementById("notes").textContent = rel.body.trim();
+        document.getElementById("whats-new").hidden = false;
+      }
+    })
+    .catch(function () {
+      // Offline or GitHub's API limit: the button still points at the latest release.
+      meta.textContent = "Tap to get the newest version.";
+    });
+})();
+</script>
+</body>
+</html>
