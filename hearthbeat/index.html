@@ -42,6 +42,9 @@
 
   .wrap { width: min(100% - 32px, 560px); margin: 0 auto; padding: 24px 0 48px; }
 
+  .back { display: inline-block; color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+  .back:hover { text-decoration: underline; }
+
   .hero { text-align: center; color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); padding: 12px 0 4px; }
   .mark { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--shadow); }
   h1 { margin: 10px 0 2px; font-size: clamp(38px, 10vw, 52px); line-height: 1.05; }
@@ -110,6 +113,8 @@
 </head>
 <body>
 <div class="wrap">
+  <a class="back" href="../games/">‹ Apps</a>
+
   <header class="hero">
     <svg class="mark" viewBox="0 0 48 48" role="img" aria-label="Hearthbeat logo">
       <rect width="48" height="48" rx="11" fill="#E8613C"/>

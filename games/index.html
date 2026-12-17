@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Games — Stephen K. Morgan</title>
-<meta name="description" content="Android games I make: Surf &amp; Swirl Bakery and Therefore. Free, no ads, works offline.">
+<title>Apps — Stephen K. Morgan</title>
+<meta name="description" content="Android apps and games I make: Surf &amp; Swirl Bakery, Therefore, Sparks and Hearthbeat. Free, no ads, no accounts.">
 <meta name="author" content="Stephen K. Morgan">
 <link rel="canonical" href="https://stephenkmorgan.github.io/games/">
 
@@ -114,7 +114,7 @@
         <li><a class="nav__link" href="../#skills">Skills</a></li>
         <li><a class="nav__link" href="../#projects">Projects</a></li>
         <li><a class="nav__link" href="../#contact">Contact</a></li>
-        <li><a class="nav__link" href="./" aria-current="true">Games</a></li>
+        <li><a class="nav__link" href="./" aria-current="true">Apps</a></li>
       </ul>
 
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
@@ -134,10 +134,10 @@
   <section class="section" id="games" aria-labelledby="games-title" style="padding-top: 7rem">
     <div class="wrap">
       <div class="section__head">
-        <p class="section__eyebrow pressed-sm">Games</p>
+        <p class="section__eyebrow pressed-sm">Apps</p>
         <h1 class="section__title letterpress" id="games-title">Things I make for fun</h1>
         <p class="section__lede">
-          Native Android games, free, with no ads and no accounts. They work offline, and updates install
+          Native Android apps and games, free, with no ads and no accounts. They work offline, and updates install
           over the old version without losing your progress.
         </p>
       </div>
@@ -205,6 +205,26 @@
             <span class="chip chip--tech pressed-sm">Signal processing</span>
           </div>
         </article>
+        <article class="card raised project" data-version="../hearthbeat/version.json">
+          <div class="project__top">
+            <img src="hearthbeat-icon.png" alt="" width="64" height="64" style="border-radius: 16px">
+          </div>
+          <h2 class="project__title">Hearthbeat</h2>
+          <p class="project__desc">
+            Home maintenance without the guesswork: a health screen for every system in your home, each job explained
+            step by step (or what a pro should cost), weather heads-ups, trash day reminders, and sharing with your household.
+          </p>
+          <p class="game__version" aria-live="polite"></p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="../hearthbeat/hearthbeat.apk" download>Download for Android</a>
+            <a class="btn" href="../hearthbeat/">More &amp; install help</a>
+          </div>
+          <div class="project__foot">
+            <span class="chip chip--tech pressed-sm">Kotlin</span>
+            <span class="chip chip--tech pressed-sm">Jetpack Compose</span>
+            <span class="chip chip--tech pressed-sm">Wi-Fi sync</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -226,6 +246,17 @@ document.querySelectorAll("[data-repo]").forEach(function (card) {
       }
       var date = new Date(rel.published_at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
       out.textContent = "Version " + rel.tag_name.replace(/^v/, "") + " · " + date;
+    })
+    .catch(function () {});
+});
+/* Apps hosted on this site carry a version.json next to their APK. */
+document.querySelectorAll("[data-version]").forEach(function (card) {
+  var out = card.querySelector(".game__version");
+  fetch(card.dataset.version, { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (v) {
+      var date = new Date(v.released + "T12:00:00").toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+      out.textContent = "Version " + v.version + " · " + date;
     })
     .catch(function () {});
 });
