@@ -1,6 +1,6 @@
 {
- "version": "0.3.0",
- "released": "2026-12-26",
- "size": 10626470,
- "notes": "First version on this page. Live temperature, timers, an alarm when it's done, a graph of every cook, and recipes that change temperature for you.\n\nFound something odd or have an idea? Just text me."
+ "version": "0.4.0",
+ "released": "2026-12-27",
+ "size": 10659238,
+ "notes": "- Fixed: the Change and Stop buttons could get cut off on some phones.\n- Tell Simmer how much water is in the pot, and it guesses heating and cooling times and tells you how many cups of ice to add.\n- Eleven new recipes: chicken, salmon, pulled pork, four kinds of eggs, corn, carrots, tempered chocolate and crème brûlée.\n\nFound something odd or have an idea? Just text me."
 }
