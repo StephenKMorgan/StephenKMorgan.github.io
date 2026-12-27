@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simmer</title>
+<meta name="description" content="Download Simmer, a sous vide app for Android and the Anova Precision Cooker Pro.">
+<!-- A download page for family, not part of the portfolio: keep it out of search results. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0F10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='14 14 80 80'%3E%3Crect x='14' y='14' width='80' height='80' rx='18' fill='%230C0F10'/%3E%3Cpath fill='%23C04C18' d='M14 58C28 63 40 61 54 55S86 50 94 56V76A18 18 0 0 1 76 94H32A18 18 0 0 1 14 76Z'/%3E%3Cpath fill='%23FFB32E' d='M54 19a5 5 0 1 0 .1 0M51 34h6v10h-6z'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("img/barlow_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Barlow Condensed"; src: url("img/barlow_semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+  :root { --night: #0c0f10; --card: #1c2123; --text: #f4f2ec; --soft: #c9cac4; --amber: #ffb32e; --hot: #b04214; --back: #70260e; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; color: var(--text); background: var(--night); font: 500 20px/1.4 "Barlow Condensed", system-ui, sans-serif; overflow-x: hidden; }
+  a { color: var(--amber); }
+  h1, h2, .btn, strong { font-weight: 600; }
+  .wrap { width: min(100% - 40px, 560px); margin: 0 auto; }
+  header { padding: 22px 0 0; }
+  .back { color: var(--soft); text-decoration: none; }
+  h1 { margin: 20px 0 0; font-size: clamp(84px, 26vw, 136px); line-height: .9; color: var(--amber); }
+  .tagline { margin: 12px 0 28px; font-size: 24px; color: var(--soft); }
+  .sea { overflow: hidden; margin-bottom: -1px; }
+  .waves { display: block; width: 200%; height: 46px; animation: flow 14s linear infinite; }
+  @keyframes flow { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .waves { animation: none; } }
+  .water { background: var(--hot); padding: 14px 0 34px; }
+  .btn { display: block; width: 100%; padding: 15px 20px; border-radius: 999px; text-align: center; text-decoration: none; font-size: 25px; background: var(--text); color: var(--night); }
+  .btn.left { margin-top: 12px; background: #3a1c10; color: var(--text); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+  .meta { margin: 14px 0 0; text-align: center; }
+  section { padding: 34px 0 0; }
+  h2 { margin: 0 0 10px; font-size: 32px; line-height: 1.1; }
+  p { margin: 0 0 12px; }
+  ol, ul { margin: 0; padding-left: 24px; }
+  li { margin: 8px 0; }
+  li::marker { color: var(--amber); }
+  .soft { color: var(--soft); }
+  .notes { white-space: pre-line; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px 14px; padding: 4px 20px 12px; scroll-snap-type: x proximity; }
+  .shots img { flex: 0 0 auto; width: 210px; height: auto; border-radius: 18px; border: 1px solid #2e3538; }
+  footer { margin: 40px 0 0; padding: 20px 0 48px; font-size: 17px; color: var(--soft); border-top: 1px solid #2e3538; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="back" href="../games/">‹ Apps</a>
+  <h1>Simmer</h1>
+  <p class="tagline">Sous vide without the subscription, for the Anova Precision Cooker Pro.</p>
+</header>
+<div class="sea"><svg class="waves" viewBox="0 0 1600 46" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#70260e" d="M0 18Q100 0 200 18T400 18T600 18T800 18T1000 18T1200 18T1400 18T1600 18V46H0Z"/>
+  <path fill="#b04214" d="M0 30Q100 46 200 30T400 30T600 30T800 30T1000 30T1200 30T1400 30T1600 30V47H0Z"/>
+</svg></div>
+<div class="water">
+  <div class="wrap">
+    <a class="btn" href="simmer.apk" download>Download for Android</a>
+    <a class="btn left" href="simmer.apk" download>Download (left-handed)</a>
+    <p class="meta" id="meta">Android 8 or newer</p>
+  </div>
+</div>
+<main class="wrap">
+  <section>
+    <h2>How to install</h2>
+    <ol>
+      <li>Tap a <strong>Download</strong> button above.</li>
+      <li>When it finishes, tap the download notification, or find <strong>simmer.apk</strong> in your Downloads.</li>
+      <li>The first time, the phone asks to allow installs from this source. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back.</li>
+      <li>Tap <strong>Install</strong>. If Google Play Protect doesn’t recognize the app, tap <strong>More details</strong>, then <strong>Install anyway</strong>. It says that because the app isn’t from the Play Store.</li>
+    </ol>
+    <p class="soft" style="margin-top:12px">Updating later? Same steps. Your cooks and notes stay on your phone. There’s no iPhone version.</p>
+  </section>
+  <section>
+    <h2>Then pick one</h2>
+    <ul>
+      <li><strong>No cooker?</strong> Tap <strong>Try a pretend cooker</strong>. Everything works, and nothing gets hot.</li>
+      <li><strong>Got an Anova?</strong> The app shows you how to get your own free access token. Keep it private, since anyone who has it can control your cooker. Simmer has only been checked with the Precision Cooker Pro.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>A peek inside</h2>
+    <div class="shots" tabindex="0" role="region" aria-label="Screenshots">
+      <img src="img/shot-hot.webp" alt="A cook in progress: the water temperature and the time left" width="480" height="1040">
+      <img src="img/shot-recipes.webp" alt="Recipes that change temperature" width="480" height="1040">
+      <img src="img/shot-express.webp" alt="Express steak, timed for thickness and doneness" width="480" height="1040">
+      <img src="img/shot-graph.webp" alt="A graph of the water temperature during a cook" width="480" height="1040">
+      <img src="img/shot-done.webp" alt="Done: the food is ready and being kept warm" width="480" height="1040">
+    </div>
+    <p>An alarm when it’s done, a graph of every cook, and programs that hold, ramp and cycle the temperature. No ads, no account with us, and it never asks for your location.</p>
+  </section>
+  <section id="whats-new" hidden>
+    <h2>What’s new</h2>
+    <p class="notes" id="notes"></p>
+  </section>
+  <section>
+    <h2>It’s an early version</h2>
+    <p>Try a pot of plain water first, and keep a backup timer for your first real cook.</p>
+  </section>
+  <footer>Not made by or connected with Anova. Font: Barlow Condensed (SIL Open Font License).</footer>
+</main>
+<script>
+// version.json is updated with every new simmer.apk (see the Simmer repo's CLAUDE.md).
+fetch("version.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject()).then(v => {
+  const date = new Date(v.released + "T12:00:00").toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+  document.getElementById("meta").textContent = `Version ${v.version}, ${date}, ${Math.round(v.size / 1e6)} MB. Android 8 or newer.`;
+  document.getElementById("notes").textContent = v.notes.trim();
+  document.getElementById("whats-new").hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>
